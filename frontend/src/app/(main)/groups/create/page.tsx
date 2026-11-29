@@ -211,7 +211,7 @@ export default function CreateGroupPage() {
                 aria-expanded={avatarPopoverOpen}
                 aria-label="Group photo options"
               >
-              <div className="w-24 h-24 rounded-2xl overflow-hidden bg-linear-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white text-3xl font-medium">
+              <div className="w-24 h-24 rounded-2xl overflow-hidden bg-secondary text-secondary-foreground flex items-center justify-center text-white text-3xl font-medium">
                 {groupImagePreviewUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={groupImagePreviewUrl} alt="Group" className="w-full h-full object-cover" />

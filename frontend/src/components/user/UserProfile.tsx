@@ -53,7 +53,7 @@ export default function UserProfile({ anonimiId }: UserProfileProps) {
       {/* Avatar */}
       <div className="flex justify-center">
         <div className="relative">
-          <div className="w-24 h-24 rounded-3xl overflow-hidden bg-linear-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-3xl font-display font-semibold">
+          <div className="w-24 h-24 rounded-3xl overflow-hidden bg-secondary text-secondary-foreground flex items-center justify-center text-white text-3xl font-display font-semibold">
             {user.profileImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={resolveMediaUrl(user.profileImage)} alt={user.username} className="w-full h-full object-cover" />

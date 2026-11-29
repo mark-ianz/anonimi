@@ -45,7 +45,7 @@ export default function UserCard({
     >
       {/* Avatar */}
       <div className="relative shrink-0">
-        <div className="w-11 h-11 rounded-xl overflow-hidden bg-linear-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-medium text-sm">
+        <div className="w-11 h-11 rounded-xl overflow-hidden bg-secondary text-secondary-foreground flex items-center justify-center text-white font-medium text-sm">
           {user.profileImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={resolveMediaUrl(user.profileImage)} alt={user.username} className="w-full h-full object-cover" />

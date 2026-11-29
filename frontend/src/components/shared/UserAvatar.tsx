@@ -14,7 +14,7 @@ interface UserAvatarProps {
 }
 
 const DEFAULT_AVATAR_SVG =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='24' r='11' fill='rgba(255,255,255,0.25)'/%3E%3Cpath d='M14 56c2-10 10-16 18-16s16 6 18 16' fill='none' stroke='rgba(255,255,255,0.25)' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23464b55'/%3E%3Ccircle cx='32' cy='24' r='11' fill='rgba(255,255,255,0.28)'/%3E%3Cpath d='M14 56c2-10 10-16 18-16s16 6 18 16' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E";
 
 function getInitial(name?: string | null): string {
   const normalized = (name ?? "").trim();
@@ -40,7 +40,7 @@ export default function UserAvatar({
   return (
     <div
       className={cn(
-        "relative overflow-hidden isolate bg-slate-500",
+        "relative overflow-hidden isolate bg-[#464b55]",
         roundedClassName,
         className
       )}
