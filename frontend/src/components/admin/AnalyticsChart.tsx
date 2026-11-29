@@ -59,16 +59,11 @@ export default function AnalyticsChart({
           preserveAspectRatio="none"
           className="absolute inset-0 w-full h-full"
         >
-          <defs>
-            <linearGradient id={`gradient-${label}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={color} stopOpacity="0.3" />
-              <stop offset="100%" stopColor={color} stopOpacity="0.02" />
-            </linearGradient>
-          </defs>
           {/* Area */}
           <polygon
             points={areaPoints}
-            fill={`url(#gradient-${label})`}
+            fill={color}
+            fillOpacity={0.12}
           />
           {/* Line */}
           <polyline

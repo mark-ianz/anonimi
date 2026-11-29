@@ -24,3 +24,5 @@
 /skills
 
 .opencode
+# Browser-automation logs
+.playwright-mcp/

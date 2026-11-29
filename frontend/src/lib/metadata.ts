@@ -1,84 +1,84 @@
 import type { Metadata } from "next";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://anonimi.cloud";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://anonimi.cloud").replace(/\/$/, "");
 export const SITE_NAME = "anonimi";
+export const SITE_TAGLINE = "Say anything. Reveal nothing.";
+export const SITE_TITLE = `${SITE_NAME}: Private messaging without a phone number`;
 export const SITE_DESCRIPTION =
-  "Secure, real-time messaging with AID-first identity. Private conversations without exposing personal data.";
+  "anonimi is a free, end-to-end encrypted messenger. Sign up with just an email, get an AID instead of sharing your phone number, and chat privately with Stealth messages, groups and message requests.";
+export const CONTACT_EMAIL = "anonimi.main@gmail.com";
+export const THEME_COLOR = "#101214";
 
-export const defaultOpenGraph: Metadata["openGraph"] = {
-  type: "website",
-  siteName: SITE_NAME,
-  locale: "en_US",
-  url: SITE_URL,
-  title: {
-    default: `${SITE_NAME} — Private Messaging, Reimagined`,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  images: [
-    {
-      url: `${SITE_URL}/og-image.png`,
-      width: 1200,
-      height: 630,
-      alt: SITE_NAME,
-    },
-  ],
-};
-
-export const defaultTwitter: Metadata["twitter"] = {
-  card: "summary_large_image",
-  title: {
-    default: `${SITE_NAME} — Private Messaging, Reimagined`,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  images: [`${SITE_URL}/og-image.png`],
-};
+const KEYWORDS = [
+  "private messenger",
+  "anonymous messaging app",
+  "end-to-end encrypted chat",
+  "messaging without phone number",
+  "secure messaging",
+  "encrypted group chat",
+  "disappearing messages",
+  "temporary chat",
+  "privacy-first messaging",
+  "anonimi",
+  "AID",
+];
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME} — Private Messaging, Reimagined`,
-    template: `%s | ${SITE_NAME}`,
-  },
+  applicationName: SITE_NAME,
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
-  keywords: [
-    "anonymous messaging",
-    "private chat",
-    "secure messaging",
-    "anonymous identity",
-    "AID",
-    "encrypted chat",
-    "privacy-first messaging",
-    "temporary accounts",
-    "stealth mode",
-    "anonymous communication",
-  ],
+  keywords: KEYWORDS,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  formatDetection: {
-    telephone: false,
+  category: "communication",
+  referrer: "strict-origin-when-cross-origin",
+  formatDetection: { telephone: false, email: false, address: false },
+  // Icons come from the file conventions in src/app (favicon.ico, icon.svg, apple-icon.png),
+  // and the share image from src/app/opengraph-image.tsx, so no paths are hard-coded here.
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    url: "/",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
-  icons: {
-    icon: "/images/icon/favicon.ico",
-    apple: "/images/icon/favicon.ico",
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
-  openGraph: defaultOpenGraph,
-  twitter: defaultTwitter,
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
+  alternates: { canonical: "/" },
+};
+
+/** The generated share card (src/app/opengraph-image.tsx). Pages that set their own openGraph replace the
+ *  parent's object wholesale, so the image must be attached explicitly or it disappears. */
+const SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "anonimi: Say anything. Reveal nothing.",
+};
+
+/** Per-page metadata with a matching canonical URL, social card text and share image. */
+export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { ...baseMetadata.openGraph, url: path, title: `${title} | ${SITE_NAME}`, description, images: [SHARE_IMAGE] },
+    twitter: { ...baseMetadata.twitter, title: `${title} | ${SITE_NAME}`, description, images: [SHARE_IMAGE.url] },
+  };
+}
+
+/** Pages that should never appear in search results (signed-in app, auth flows, admin). */
+export const noIndexMetadata: Metadata = {
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };

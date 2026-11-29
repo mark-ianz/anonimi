@@ -1,29 +1,25 @@
-export default function AuthLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
+import AuthAside from "@/components/auth/AuthAside";
+
+// Sign-in pages continue the public site's dark identity; the signed-in app keeps the user's theme.
+export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(18,42,64,0.09),transparent_36%),radial-gradient(circle_at_88%_8%,rgba(33,117,138,0.1),transparent_40%)]"
-      />
+    <div className="dark relative flex min-h-screen flex-col bg-background text-foreground">
+      <header className="mx-auto flex h-16 w-full max-w-[90rem] shrink-0 items-center justify-between px-5 sm:px-8 lg:px-12">
+        <Link href="/" aria-label="anonimi home" className="pressable rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Logo />
+        </Link>
+        <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          Back to site
+        </Link>
+      </header>
 
-      <div className="relative mx-auto grid min-h-screen w-full max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,420px)] md:px-8">
-        <section className="hidden border-l border-border/60 pl-7 md:block">
-          <p className="font-logo text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            anonimi Access
-          </p>
-          <h1 className="mt-4 max-w-[13ch] text-5xl leading-[0.94] font-semibold">
-            Private messaging starts with identity.
-          </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-            Sign in or create an account to access your secure workspace, contacts, and conversations.
-          </p>
+      <div className="mx-auto grid w-full max-w-[90rem] flex-1 items-center gap-12 px-5 pb-12 pt-6 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
+        <section aria-hidden="false" className="hidden lg:col-span-6 lg:block">
+          <AuthAside />
         </section>
-
-        <div className="relative">{children}</div>
+        <div className="relative mx-auto w-full max-w-[26rem] lg:col-span-5 lg:col-start-8">{children}</div>
       </div>
     </div>
   );

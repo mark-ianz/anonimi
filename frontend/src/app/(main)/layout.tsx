@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import Image from "next/image";
+import { LogoMark } from "@/components/brand/Logo";
 import { usePathname, useRouter } from "next/navigation";
 import {
   MessageCircle,
@@ -282,15 +282,7 @@ export default function MainLayout({ children }: SidebarProps) {
                 isSidebarCompact && "justify-center px-2",
               )}
             >
-              <div className="grid h-8 w-8 place-items-center rounded-lg border border-border/70 bg-background">
-                <Image
-                  src="/images/icon/anonimi-logo-no-bg.png"
-                  alt="anonimi"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5"
-                />
-              </div>
+              <LogoMark className="h-8 w-8" />
               {!isSidebarCompact && (
                 <span className="font-logo text-lg font-semibold">anonimi</span>
               )}

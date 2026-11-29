@@ -1,80 +1,59 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/marketing/ContactForm";
-import { Mail, MapPin } from "lucide-react";
+import { Container } from "@/components/marketing/primitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Get in touch with the anonimi team.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+  description:
+    "Get in touch with the anonimi team about support, bugs, press or partnerships.",
+  path: "/contact",
+});
+
+const details = [
+  { label: "Email", value: "anonimi.main@gmail.com", href: "mailto:anonimi.main@gmail.com" },
+  { label: "Based in", value: "Metro Manila, PH" },
+  { label: "Hours", value: "Mon–Fri, 9am–6pm (UTC+8)" },
+];
 
 export default function ContactPage() {
   return (
-    <div className="relative overflow-hidden pb-20 pt-24 md:pb-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-120 bg-[radial-gradient(circle_at_18%_15%,rgba(16,55,82,0.16),transparent_44%),radial-gradient(circle_at_84%_24%,rgba(53,109,127,0.14),transparent_45%)]" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 border-b border-border/50 pb-10 text-center md:mb-16">
-          <p className="inline-flex rounded-full border border-border/70 bg-background/80 px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-muted-foreground">
-            Contact
-          </p>
-          <h1 className="mt-4 text-4xl sm:text-5xl font-display font-bold">
-            Get in Touch
+    <div className="pb-24 pt-32 sm:pb-32 sm:pt-40">
+      <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-5">
+          <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Contact</p>
+          <h1 className="mt-8 text-[clamp(3rem,8vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.055em]">
+            Say hello.
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground md:text-xl">
-            Have questions? We'd love to hear from you.
+          <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
+            Questions, bugs, press or partnerships. If it&apos;s about your account, include your AID, and never your
+            password.
           </p>
+
+          <dl className="mt-12 border-t border-border">
+            {details.map((d) => (
+              <div key={d.label} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-border py-4">
+                <dt className="font-mono text-xs uppercase leading-6 tracking-[0.08em] text-muted-foreground">{d.label}</dt>
+                <dd>
+                  {d.href ? (
+                    <a href={d.href} className="underline underline-offset-4 transition-colors hover:text-primary">
+                      {d.value}
+                    </a>
+                  ) : (
+                    d.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 max-w-6xl mx-auto">
-          <div>
-            <h2 className="text-2xl font-semibold">Send us a message</h2>
-            <p className="mt-4 text-muted-foreground">
-              Tell us what you need help with. If it is account-specific, include your AID.
-            </p>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="rounded-3xl border border-border bg-card p-6 sm:p-10">
             <ContactForm />
           </div>
-
-          <div className="space-y-6 border-l border-border/45 pl-0 lg:pl-8">
-            <div>
-              <h2 className="text-2xl font-semibold">Contact Information</h2>
-              <p className="mt-4 text-muted-foreground">
-                Prefer to reach out directly? Here's how you can contact us.
-              </p>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full border border-border/60 bg-primary/10 flex items-center justify-center shrink-0">
-                <Mail className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-medium">Email</h3>
-                <p className="text-muted-foreground">anonimi.main@gmail.com</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full border border-border/60 bg-primary/10 flex items-center justify-center shrink-0">
-                <MapPin className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-medium">Location</h3>
-                <p className="text-muted-foreground">Metro Manila, PH</p>
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-border/45">
-              <h3 className="font-medium">Support Hours</h3>
-              <p className="text-muted-foreground mt-2">
-                Monday - Friday: 9am - 6pm UTC+8<br />
-                Saturday - Sunday: Closed
-              </p>
-            </div>
-          </div>
         </div>
-      </div>
+      </Container>
     </div>
   );
 }

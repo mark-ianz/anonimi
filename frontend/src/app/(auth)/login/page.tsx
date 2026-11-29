@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -88,19 +87,6 @@ export default function LoginPage() {
           Sign In
         </p>
         <div className="mt-4 flex items-center gap-3">
-          <Link
-            href="/"
-            aria-label="Go to landing page"
-            className="grid h-11 w-11 place-items-center rounded-xl border border-border/70 bg-background transition hover:border-border"
-          >
-            <Image
-              src="/images/icon/anonimi-logo-no-bg.png"
-              alt="anonimi"
-              width={22}
-              height={22}
-              className="h-6 w-6"
-            />
-          </Link>
           <div>
             <h1 className="text-3xl leading-[0.98] font-semibold">Welcome back</h1>
             <p className="mt-1 text-sm text-muted-foreground">Sign in to anonimi</p>
@@ -190,7 +176,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => router.push(`/temporary?redirect=${encodeURIComponent(redirectTarget)}`)}
-            className="font-semibold text-amber-700 hover:underline cursor-pointer"
+            className="font-semibold text-foreground underline underline-offset-2 hover:text-primary"
           >
             Continue as temporary
           </button>
