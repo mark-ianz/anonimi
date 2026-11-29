@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useWhileActive } from "@/hooks/useWhileActive";
 import MorphStage from "@/components/marketing/landing/MorphStage";
 import gsap from "gsap";
@@ -302,6 +302,14 @@ export default function FeatureScroller() {
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
 
+  const [stageZoom, setStageZoom] = useState(1);
+  useEffect(() => {
+    const fit = () => setStageZoom(window.innerWidth >= 1024 ? 1 : Math.min(1, (window.innerWidth - 48) / 480));
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+
   const chapter = CHAPTERS[active];
   const captions: (React.ReactNode | null)[] = [
     <span key="c0" className="flex items-center gap-2">
@@ -319,7 +327,7 @@ export default function FeatureScroller() {
     <section ref={root} aria-labelledby="features-heading" className="relative">
       <div data-track style={{ height: `calc(${N} * 80svh + 100svh)` }}>
         <div className="sticky top-0 flex h-svh items-center overflow-hidden">
-          <Container className="grid h-full grid-rows-[auto_1fr] gap-4 py-20 sm:py-24 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-8 lg:py-0">
+          <Container className="grid h-full grid-rows-[auto_1fr] gap-4 py-20 sm:py-24 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-8 lg:py-0 [&>*]:min-w-0">
             {/* Copy column */}
             <div className="lg:col-span-6">
               <SectionLabel index="02">Features</SectionLabel>
@@ -400,8 +408,9 @@ export default function FeatureScroller() {
               >
                 {String(active + 1).padStart(2, "0")}
               </span>
-              <div className="flex h-[330px] w-full items-center justify-center sm:h-[400px] lg:h-[440px]">
-                <div className="origin-center scale-[0.7] sm:scale-90 lg:scale-100">
+              <div className="flex w-full items-center justify-center lg:h-[440px]">
+                {/* zoom (not scale) so the stage's real footprint shrinks with the screen and never clips. */}
+                <div style={{ zoom: stageZoom }}>
                   <MorphStage active={active} xray={active === 0 && xray} />
                 </div>
               </div>

@@ -41,14 +41,14 @@ function Surface({ children, className }: { children: React.ReactNode; className
 function VisualEncryption() {
   return (
     <div className="relative h-[420px] w-[560px]">
-      <div className="absolute right-0 top-0 rotate-[4deg] opacity-80">
+      <div className="absolute right-3 top-2 rotate-[4deg] opacity-80">
         <p className="mb-2 text-right font-mono text-[11px] uppercase tracking-[0.08em] opacity-70">What our server stores</p>
-        <Surface className="h-[300px] w-[440px]">
+        <Surface className="h-[290px] w-[420px]">
           <Sealed xray />
         </Surface>
       </div>
-      <div className="absolute bottom-0 left-0 -rotate-[3deg]">
-        <Surface className="h-[300px] w-[440px]">
+      <div className="absolute bottom-2 left-3 -rotate-[3deg]">
+        <Surface className="h-[290px] w-[420px]">
           <Sealed xray={false} />
         </Surface>
         <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] opacity-70">What you and noor.k see</p>
@@ -224,11 +224,20 @@ export default function FeatureStack() {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  // Visuals fit the card's height: card ≈ viewport − nav − offsets; tallest visual is ~460px.
+  // Visuals fit their card (see fit below).
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const fit = () => el.style.setProperty("--visual-zoom", String(Math.min(1, Math.max(0.5, (window.innerHeight - 240) / 470))));
+    // Desktop: fit the pinned card's height. Narrow: fit the card width (widest visual is 560px, plus rotation).
+    const fit = () =>
+      el.style.setProperty(
+        "--visual-zoom",
+        String(
+          window.innerWidth >= 1024
+            ? Math.min(1, Math.max(0.5, (window.innerHeight - 240) / 470))
+            : Math.min(1, (el.clientWidth - 56) / 580),
+        ),
+      );
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
@@ -236,8 +245,9 @@ export default function FeatureStack() {
 
   useGSAP(
     () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
+      const pinned = window.matchMedia("(min-width: 1024px)").matches;
+      const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       cards.forEach((card, i) => {
         const section = card.closest("section");
         if (!section) return;
@@ -248,6 +258,8 @@ export default function FeatureStack() {
           end: "bottom 60%",
           onToggle: (self) => self.isActive && setActive(i),
         });
+        // The morph and the sink only make sense where cards pin over each other (desktop).
+        if (!pinned || !motionOk) return;
         if (i > 0) {
           const content = card.querySelectorAll<HTMLElement>("[data-card-content]");
           gsap
@@ -292,7 +304,7 @@ export default function FeatureStack() {
           key={p.id}
           id={p.id}
           aria-labelledby={`${p.id}-title`}
-          className="sticky flex items-start pb-6"
+          className="flex items-start pb-4 lg:sticky lg:pb-6"
           style={{ top: `calc(5.5rem + ${Math.min(i, 4) * 0.6}rem)` }}
         >
           <article

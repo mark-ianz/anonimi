@@ -33,11 +33,11 @@ function FieldRow({ field, index, progress }: { field: Field; index: number; pro
   const labelOpacity = useTransform(progress, [start, end], [1, 0.45]);
 
   return (
-    <div className="grid grid-cols-[5.5rem_1fr] items-center gap-4 border-b border-border py-4 sm:grid-cols-[7rem_1fr] sm:py-5">
+    <div className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-3 border-b border-border py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4 sm:py-5">
       <motion.span style={{ opacity: labelOpacity }} className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
         {field.label}
       </motion.span>
-      <span className="relative w-fit text-lg font-medium sm:text-2xl">
+      <span className="relative w-fit min-w-0 max-w-full break-words text-base font-medium sm:text-2xl">
         <span>{field.value}</span>
         <motion.span
           aria-hidden="true"
@@ -67,7 +67,7 @@ export default function RedactionStory() {
     <section ref={ref} aria-labelledby="redaction-heading" className="relative h-[260vh]">
       <div className="sticky top-0 flex h-svh items-center overflow-hidden">
         {/* Keyed so motion values re-bind when the reduced-motion preference resolves after hydration. */}
-        <Container key={reduce ? "reduced" : "scrub"} className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-8">
+        <Container key={reduce ? "reduced" : "scrub"} className="grid gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-8 [&>*]:min-w-0">
           <div className="lg:col-span-5">
             <SectionLabel index="01">Identity</SectionLabel>
             <h2 id="redaction-heading" className="mt-6 text-[clamp(2.25rem,5vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
@@ -89,10 +89,10 @@ export default function RedactionStory() {
               ))}
               <motion.div
                 style={{ opacity: aidOpacity, transform: aidY }}
-                className="grid grid-cols-[5.5rem_1fr] items-center gap-4 pt-5 sm:grid-cols-[7rem_1fr]"
+                className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-3 pt-5 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4"
               >
                 <span className="font-mono text-xs uppercase tracking-[0.08em] text-primary">AID</span>
-                <span className={cn("font-mono text-2xl font-medium tracking-tight text-foreground sm:text-4xl")}>
+                <span className={cn("min-w-0 break-all font-mono text-xl font-medium tracking-tight text-foreground sm:text-4xl")}>
                   aid_a8F3kP29
                 </span>
               </motion.div>
