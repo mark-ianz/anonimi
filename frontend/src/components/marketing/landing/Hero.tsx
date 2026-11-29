@@ -88,7 +88,9 @@ function Wall({ mode }: { mode: "redacted" | "plain" }) {
   );
 }
 
+/** Desktop lens radius. On narrow screens the lens shrinks with the viewport (see lensRadius). */
 const LENS_RADIUS = 120;
+const lensRadius = () => Math.round(Math.min(LENS_RADIUS, Math.max(64, window.innerWidth * 0.17)));
 /** Height of the fanned phone stack (phone 580px + fan offset). Used to fit it to short screens. */
 const FAN_HEIGHT = 640;
 
@@ -133,11 +135,12 @@ export default function Hero() {
       // readable wall moved the opposite way, so the wall's text is painted once and never again.
       // Over the headline it inverts: the headline is cut out of the circle and its redacted twin shows
       // inside it, so the hidden wall reads while the public copy goes dark.
-      const lens = { x: el.clientWidth * 0.7, y: el.clientHeight * 0.42, r: reduce ? LENS_RADIUS : 0 };
+      let R = lensRadius();
+      const lens = { x: el.clientWidth * 0.7, y: el.clientHeight * 0.42, r: reduce ? R : 0 };
       const render = () => {
-        const ox = lens.x - LENS_RADIUS;
-        const oy = lens.y - LENS_RADIUS;
-        const t = `translate3d(${ox}px, ${oy}px, 0) scale(${lens.r / LENS_RADIUS})`;
+        const ox = lens.x - R;
+        const oy = lens.y - R;
+        const t = `translate3d(${ox}px, ${oy}px, 0) scale(${lens.r / R})`;
         lensEl.style.transform = t;
         ring.style.transform = t;
         lensInner.style.transform = `translate3d(${-ox}px, ${-oy}px, 0)`;
@@ -153,6 +156,13 @@ export default function Hero() {
       const sizeLensWall = () => {
         lensInner.style.width = `${el.clientWidth}px`;
         lensInner.style.height = `${el.clientHeight}px`;
+        const nextR = lensRadius();
+        if (lens.r === R) lens.r = nextR; // keep an open lens open at its new size
+        R = nextR;
+        for (const node of [lensEl, ring]) {
+          node.style.width = `${2 * R}px`;
+          node.style.height = `${2 * R}px`;
+        }
       };
       sizeLensWall();
       measureCopy();
@@ -163,7 +173,10 @@ export default function Hero() {
       const fitPhone = () => {
         const desktop = window.matchMedia("(min-width: 1024px)").matches;
         const room = window.innerHeight - 150;
-        fitBox.style.zoom = desktop ? String(Math.min(1, Math.max(0.6, room / FAN_HEIGHT))) : "1";
+        // Desktop: fit the height. Narrow: fit the width (fan is 520px wide), so nothing clips sideways.
+        fitBox.style.zoom = desktop
+          ? String(Math.min(1, Math.max(0.6, room / FAN_HEIGHT)))
+          : String(Math.min(1, (window.innerWidth - 32) / 620));
       };
       const onResize = () => {
         fitPhone();
@@ -220,7 +233,7 @@ export default function Hero() {
         )
         .to(q("[data-fade]"), { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08 }, 0.7)
         .to(frags, { autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.12 }, 1.55)
-        .to(lens, { r: LENS_RADIUS, duration: 1.1, onUpdate: render }, 0.9)
+        .to(lens, { r: () => R, duration: 1.1, onUpdate: render }, 0.9)
         .call(measureCopy);
 
       // Pointer: the lens follows and the fan parallaxes. Idle (or touch): the lens wanders.
@@ -280,7 +293,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <Container className="relative grid min-h-[100svh] items-end gap-12 pb-14 pt-32 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-10 lg:pt-24">
+      <Container className="relative grid min-h-[100svh] items-end gap-12 pb-14 pt-32 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-10 lg:pt-24 [&>*]:min-w-0">
         <div className="lg:col-span-7">
           {/* The copy, and its redacted twin that only shows inside the lens. */}
           <div className="relative">
@@ -327,7 +340,7 @@ export default function Hero() {
 
         {/* The fan: three real screens dealt out of one stack, plus fragments breaking out of it. */}
         <div className="flex justify-center lg:col-span-5 lg:justify-end">
-          <div data-phone-fit className="relative h-[640px] w-[520px] max-w-full origin-top max-lg:scale-[0.62] max-lg:-mb-60 sm:max-lg:scale-[0.8] sm:max-lg:-mb-32">
+          <div data-phone-fit className="relative h-[640px] w-[520px] shrink-0">
             <div data-depth="0.35" className="absolute inset-0">
               <div data-fan-phone data-hero-hide className="absolute left-1/2 top-6 -ml-[142px]">
                 <PhoneShell label="The conversation list, including a temporary account." className="brightness-75">

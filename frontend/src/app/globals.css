@@ -397,3 +397,11 @@ html[data-font-style="mono"] {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
+
+/* Marketing + auth always use the brand type, whatever font style the user picked for the app
+   (the app sets it on <html> via data-font-style; this resets it for these subtrees). */
+.brand-type {
+  --font-body: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body);
+}

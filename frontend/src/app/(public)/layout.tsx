@@ -5,7 +5,7 @@ import MarketingFooter from "@/components/marketing/MarketingFooter";
 // The marketing site is dark-first by design; the signed-in app keeps the user's theme.
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="dark relative isolate flex min-h-screen flex-col bg-background text-foreground">
+    <div className="brand-type dark relative isolate flex min-h-screen flex-col bg-background text-foreground">
       {/* Hairline column guides behind every page: the site's architectural grid. */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
         <div className="mx-auto grid h-full w-full max-w-[90rem] grid-cols-2 px-5 sm:px-8 md:grid-cols-4 lg:px-12">
