@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import LegalPageLayout from "@/components/marketing/LegalPageLayout";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How anonimi handles your data.",
-  alternates: {
-    canonical: "/privacy",
-  },
-};
+  description:
+    "What anonimi collects, what stays end-to-end encrypted, which providers we use, and how to delete your data.",
+  path: "/privacy",
+});
+
+const UPDATED = "November 29, 2026";
 
 const sections = [
   {
@@ -16,8 +18,9 @@ const sections = [
     title: "Introduction",
     body: (
       <p>
-        At anonimi, we take your privacy seriously. This Privacy Policy explains how we collect,
-        use, disclose, and safeguard your information when you use our messaging platform.
+        This policy explains what information anonimi collects when you use our website and messaging service, why we
+        collect it, who we share it with, and the choices you have. We try to collect as little as possible: you can use
+        anonimi with only an email address, and the text of your end-to-end encrypted messages is never readable by us.
       </p>
     ),
   },
@@ -27,22 +30,55 @@ const sections = [
     title: "Information We Collect",
     body: (
       <>
-        <p>We collect information you provide directly to us, such as:</p>
-        <ul className="space-y-2 pl-5 marker:text-primary">
-          <li>Account information like email and username</li>
-          <li>Profile information such as display name and avatar</li>
-          <li>Encrypted message envelopes and delivery metadata needed to route messages</li>
-          <li>Contact information you choose to share</li>
-          <li>Temporary session metadata such as temporary username and expiration time</li>
-        </ul>
         <p>
-          For end-to-end encrypted conversations, message content is intended to be readable only
-          on participant devices. Our administrators, moderators, and support staff are not given a
-          tool to read encrypted message bodies.
+          <strong>Account details.</strong> Your email address (required, never shown to other users), your username,
+          your password (stored only as a salted hash), and the AID we generate for you. If you choose to add a phone
+          number in your profile, we store it to let you sign in and verify it with a code. A phone number is never
+          required and is never shown to other users.
         </p>
         <p>
-          We also collect limited usage and device information such as IP address, device
-          identifiers, browser type, and timestamps to keep the service reliable and secure.
+          <strong>Profile and preferences.</strong> Your display name, avatar, online status, and app preferences such as
+          font style and notification sounds.
+        </p>
+        <p>
+          <strong>Messages.</strong> For end-to-end encrypted conversations we store only the encrypted message and the
+          metadata needed to deliver it: sender, conversation, timestamps, message type, delivery and read state, and a
+          stealth timer if you set one. We cannot read the text.
+        </p>
+        <p>
+          <strong>Encryption keys.</strong> Public keys, and encrypted copies of conversation keys and of your private
+          key so you can restore access on a new device. These copies are encrypted and are not usable by us to read
+          your messages.
+        </p>
+        <p>
+          <strong>Photos, videos and files.</strong> Media you send in chats, and avatars, are uploaded to our media
+          storage provider. <strong>Media files are not end-to-end encrypted</strong>: they are stored by our provider
+          and delivered by link. Don&apos;t send a file if you need it to have end-to-end protection.
+        </p>
+        <p>
+          <strong>Social features.</strong> Your contacts and nicknames, blocks, message requests, groups, group roles,
+          invite links and join requests.
+        </p>
+        <p>
+          <strong>Reports, support and contact.</strong> When you report a user, group or message, we store the report
+          and your note. For a reported message we keep its metadata and any attached media, but not encrypted message
+          text. We also keep support tickets and anything you send through our contact form (name, email, subject and
+          message).
+        </p>
+        <p>
+          <strong>Temporary sessions.</strong> A temporary username and an expiry time.
+        </p>
+        <p>
+          <strong>Push notifications.</strong> If you turn them on, the push subscription your browser gives us, so we
+          can deliver notifications.
+        </p>
+        <p>
+          <strong>Technical data.</strong> IP address, browser and device information, and timestamps in server logs,
+          used to keep the service secure and working.
+        </p>
+        <p>
+          <strong>Website analytics.</strong> Our website uses Vercel Web Analytics and Speed Insights to count page
+          views and measure page performance. They do not use cookies.
         </p>
       </>
     ),
@@ -50,70 +86,85 @@ const sections = [
   {
     id: "how-we-use-information",
     number: "03",
-    title: "How We Use Your Information",
+    title: "How We Use Information",
     body: (
       <>
-        <p>We use the information we collect to:</p>
-        <ul className="space-y-2 pl-5 marker:text-primary">
-          <li>Provide, maintain, and improve our services</li>
-          <li>Send you technical notices and support messages</li>
-          <li>Respond to your comments and questions</li>
-          <li>Communicate with you about service-related updates and events</li>
+        <p>We use information only to:</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Create and secure your account, and verify your email or phone number</li>
+          <li>Deliver messages, media, notifications and group features</li>
+          <li>Keep people safe: handle reports, blocks, warnings and bans</li>
+          <li>Answer support requests and messages you send us</li>
+          <li>Fix problems, prevent abuse, and understand how the website performs</li>
         </ul>
-      </>
-    ),
-  },
-  {
-    id: "how-we-share-information",
-    number: "04",
-    title: "How We Share Information",
-    body: (
-      <>
-        <p>
-          We share information only as needed to operate the service, comply with law, and protect
-          users:
-        </p>
-        <ul className="space-y-2 pl-5 marker:text-primary">
-          <li>Service providers that help us operate infrastructure and deliver support</li>
-          <li>Legal and safety requests where disclosure is required or appropriate</li>
-          <li>Corporate transactions if the business is reorganized or transferred</li>
-        </ul>
+        <p>We do not sell your information, use it for advertising, or build advertising profiles.</p>
       </>
     ),
   },
   {
     id: "encrypted-messages",
+    number: "04",
+    title: "Who Can Read Your Messages",
+    body: (
+      <>
+        <p>
+          The text of end-to-end encrypted messages can be read only on the devices of the people in the conversation.
+          Our staff, moderators and administrators have no tool to read it, and new members of a group can&apos;t read
+          messages sent before they joined.
+        </p>
+        <p>
+          Encryption protects messages in transit and on our servers. It can&apos;t stop someone you message from
+          copying, forwarding or taking a screenshot of what you send.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "how-we-share-information",
     number: "05",
-    title: "Encrypted Messages",
+    title: "Service Providers and Sharing",
+    body: (
+      <>
+        <p>We share information only with providers that help us run anonimi, and only what they need:</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Website and application hosting</li>
+          <li>Database hosting</li>
+          <li>Cloudinary, for storing avatars and media</li>
+          <li>An email delivery provider (such as Resend), for verification and account emails</li>
+          <li>Your browser&apos;s push service (for example Google, Apple or Mozilla), if you enable notifications</li>
+          <li>Vercel, for website analytics and performance measurement</li>
+        </ul>
+        <p>
+          We may also disclose information if the law requires it, to protect someone&apos;s safety, or as part of a
+          merger or transfer of the service. Even then, we cannot provide the text of end-to-end encrypted messages,
+          because we don&apos;t have it.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "cookies-and-storage",
+    number: "06",
+    title: "Cookies and Local Storage",
     body: (
       <p>
-        End-to-end encrypted message content is not available through the admin panel. Moderators
-        and super admins can review reports, account status, and operational logs, but they cannot
-        open encrypted message contents through ordinary platform tooling.
+        We use your browser&apos;s storage to keep you signed in, remember your preferences, and keep your encryption
+        keys on your device. We don&apos;t use advertising or cross-site tracking cookies.
       </p>
     ),
   },
   {
     id: "data-retention",
-    number: "06",
-    title: "Data Retention",
-    body: (
-      <p>
-        We retain information for as long as needed to provide the service and meet legal
-        obligations. Temporary accounts and their related session data are removed after expiration
-        unless claimed.
-      </p>
-    ),
-  },
-  {
-    id: "data-security",
     number: "07",
-    title: "Data Security",
+    title: "How Long We Keep Data",
     body: (
-      <p>
-        We implement appropriate technical and organizational security measures to protect your
-        personal information against unauthorized access, alteration, disclosure, or destruction.
-      </p>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>Account data is kept until you delete your account.</li>
+        <li>Temporary accounts and their data are deleted 24 hours after they start, unless you claim the account.</li>
+        <li>Stealth messages are deleted when their timer runs out, leaving an &ldquo;expired&rdquo; placeholder.</li>
+        <li>Reports, moderation actions and audit logs are kept as long as needed to keep the service safe.</li>
+        <li>Server logs are kept for a limited time for security and debugging.</li>
+      </ul>
     ),
   },
   {
@@ -122,31 +173,42 @@ const sections = [
     title: "Stealth Messages",
     body: (
       <p>
-        Stealth Mode messages are designed to expire on a timer. Once expired, the content is no
-        longer available and only an expired placeholder remains in the conversation.
+        Stealth messages delete themselves for everyone in the conversation when their timer runs out. Before that,
+        anyone in the conversation can still see them, and could copy or screenshot them.
       </p>
     ),
   },
   {
-    id: "temporary-accounts",
+    id: "data-security",
     number: "09",
-    title: "Temporary Accounts",
+    title: "Security",
     body: (
       <p>
-        Temporary accounts expire after 24 hours unless claimed. Expired temporary accounts and
-        related session data are removed as part of automated cleanup.
+        We use end-to-end encryption for message text, encrypted connections for everything else, hashed passwords,
+        and access controls with audit logs for staff tools. No system is perfectly secure, so we can&apos;t guarantee
+        absolute security, but we will tell affected users about a breach as the law requires.
       </p>
     ),
   },
   {
     id: "your-rights",
     number: "10",
-    title: "Your Rights",
+    title: "Your Choices and Rights",
     body: (
-      <p>
-        You have the right to access, update, or delete your personal information at any time. You
-        can also opt out of certain communications from us.
-      </p>
+      <>
+        <p>You can:</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>See and edit your profile, username and phone number in settings</li>
+          <li>Remove your phone number at any time</li>
+          <li>Turn push notifications on or off</li>
+          <li>Block people and control message requests</li>
+          <li>Request deletion of your account and its data</li>
+        </ul>
+        <p>
+          Depending on where you live, you may also have the right to access, correct, export or object to the use of
+          your data. Contact us and we will respond within the time the law requires.
+        </p>
+      </>
     ),
   },
   {
@@ -155,19 +217,19 @@ const sections = [
     title: "International Transfers",
     body: (
       <p>
-        If you access the service from outside our primary operating region, your information may
-        be processed in locations where we or our service providers operate.
+        We and our providers may process data in countries other than your own. When we do, we rely on the safeguards
+        those providers offer for international transfers.
       </p>
     ),
   },
   {
     id: "childrens-privacy",
     number: "12",
-    title: "Children&apos;s Privacy",
+    title: "Children",
     body: (
       <p>
-        anonimi is not directed to children under the age required by local law to consent to data
-        processing. If you believe a minor has provided personal information, contact us.
+        anonimi is not for children under 13, or under the minimum age to consent to data processing where they live.
+        If you believe a child has given us personal information, contact us and we will delete it.
       </p>
     ),
   },
@@ -177,8 +239,8 @@ const sections = [
     title: "Changes to This Policy",
     body: (
       <p>
-        We may update this Privacy Policy from time to time. The &quot;Last updated&quot; date
-        reflects the latest revision.
+        If we change this policy, we will update the date at the top of this page. For significant changes we will
+        also let you know in the app or by email before they take effect.
       </p>
     ),
   },
@@ -186,7 +248,11 @@ const sections = [
     id: "contact-us",
     number: "14",
     title: "Contact Us",
-    body: <p>If you have any questions about this Privacy Policy, please contact us at anonimi.main@gmail.com.</p>,
+    body: (
+      <p>
+        Questions or requests about your privacy: <a href="mailto:anonimi.main@gmail.com">anonimi.main@gmail.com</a>.
+      </p>
+    ),
   },
 ];
 
@@ -195,21 +261,18 @@ export default function PrivacyPage() {
     <LegalPageLayout
       badge="Privacy Policy"
       title="How anonimi handles your data."
-      description="A clearer view of what we collect, what stays private, and how the product is designed so encrypted message content stays out of admin reach."
-      updatedAt="April 7, 2026"
-      accentClassName="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200"
-      dotClassName="bg-emerald-500"
-      panelClassName="border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-background to-background"
+      description="What we collect, what stays end-to-end encrypted, and the few things we can see. Written to be read, not skimmed past."
+      updatedAt={UPDATED}
       highlight={{
         eyebrow: "Privacy at a glance",
-        title: "The service is built to operate without exposing your readable encrypted chats.",
+        title: "We can't read your messages. Here's exactly what we can see.",
         description:
-          "Privacy here is not just a policy statement. It is a product boundary: participant devices hold readable content, while admin tooling focuses on reports, account controls, and service operations.",
+          "Message text is end-to-end encrypted. To run the service we still keep account details, delivery metadata and the media you send, and this page lists all of it.",
       }}
       quickFacts={[
-        "Encrypted message bodies are intended to be readable only on participant devices.",
-        "Admins and moderators are not given a built-in message browser for encrypted chats.",
-        "We keep only the metadata and account information needed to operate the service responsibly.",
+        "Message text is end-to-end encrypted. Photos, videos and files are not.",
+        "Only an email is required. A phone number is optional and never shown to others.",
+        "No ads, no selling data, no tracking cookies.",
       ]}
       relatedLink={{ href: "/terms", label: "Read the Terms of Service" }}
       sections={sections}
