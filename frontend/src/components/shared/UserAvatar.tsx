@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { resolveMediaUrl } from "@/lib/mediaUrl";
 
@@ -32,7 +32,6 @@ export default function UserAvatar({
 }: UserAvatarProps) {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
   const [svgError, setSvgError] = useState(false);
-  const gradientId = useId().replace(/:/g, "");
 
   const initial = useMemo(() => getInitial(name), [name]);
   const resolvedImageUrl = resolveMediaUrl(imageUrl);
@@ -70,18 +69,12 @@ export default function UserAvatar({
             className="w-full h-full"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <defs>
-              <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#0f766e" />
-                <stop offset="100%" stopColor="#0ea5e9" />
-              </linearGradient>
-            </defs>
-            <rect width="64" height="64" fill={`url(#${gradientId})`} />
-            <circle cx="32" cy="24" r="11" fill="rgba(255,255,255,0.25)" />
+            <rect width="64" height="64" className="fill-secondary" />
+            <circle cx="32" cy="24" r="11" className="fill-muted-foreground/40" />
             <path
               d="M14 56c2-10 10-16 18-16s16 6 18 16"
               fill="none"
-              stroke="rgba(255,255,255,0.25)"
+              className="stroke-muted-foreground/40"
               strokeWidth="8"
               strokeLinecap="round"
             />

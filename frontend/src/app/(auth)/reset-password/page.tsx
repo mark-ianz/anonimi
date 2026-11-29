@@ -67,7 +67,7 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="glass rounded-2xl p-8 shadow-elevated">
+    <div className="rounded-2xl border border-border bg-card p-8 shadow-soft">
       <div className="flex flex-col items-center mb-8">
         <div className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-md mb-4 bg-primary/10">
           <KeyRound className="w-7 h-7 text-primary" />
@@ -123,8 +123,7 @@ function ResetPasswordForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full h-10 rounded-lg text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity disabled:opacity-60"
-          style={{ background: "var(--anonimi-gradient)" }}
+          className="w-full h-10 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 flex items-center justify-center gap-2 transition-opacity disabled:opacity-60"
         >
           {isSubmitting ? (
             <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -139,7 +138,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="glass rounded-2xl p-8 shadow-elevated animate-pulse h-64" />}>
+    <Suspense fallback={<div className="rounded-2xl border border-border bg-card p-8 shadow-soft animate-pulse h-64" />}>
       <ResetPasswordForm />
     </Suspense>
   );

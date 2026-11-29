@@ -67,8 +67,8 @@ const fontOptions: {
   {
     value: "modern",
     label: "Modern",
-    description: "Inter-inspired clean sans serif",
-    previewFamily: 'var(--font-inter), "Inter", sans-serif',
+    description: "Geist, the default clean sans serif",
+    previewFamily: 'var(--font-geist), "Geist", sans-serif',
   },
   {
     value: "system",
@@ -98,7 +98,7 @@ const fontOptions: {
     value: "mono",
     label: "Mono",
     description: "Technical monospaced look",
-    previewFamily: 'var(--font-fira-mono), "SFMono-Regular", Consolas, monospace',
+    previewFamily: 'var(--font-geist-mono), "SFMono-Regular", Consolas, monospace',
   },
 ];
 

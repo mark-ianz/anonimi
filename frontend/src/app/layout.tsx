@@ -1,34 +1,31 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Inter, Fira_Mono, DM_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { Toaster } from "sonner";
-import { baseMetadata } from "@/lib/metadata";
+import { THEME_COLOR, baseMetadata } from "@/lib/metadata";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const firaMono = Fira_Mono({
-  weight: ["400", "500", "700"],
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-fira-mono",
+  variable: "--font-geist-mono",
   display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = baseMetadata;
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
+  colorScheme: "dark light",
+};
 
 export default function RootLayout({
   children,
@@ -36,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${firaMono.variable} ${dmSans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable}`}>
       <Analytics />
       <SpeedInsights />
       <body className="antialiased">
@@ -50,7 +47,7 @@ export default function RootLayout({
               toastOptions={{
                 classNames: {
                   toast:
-                    "font-sans text-sm rounded-xl border border-border/50 shadow-elevated",
+                    "font-sans text-sm rounded-xl border border-border shadow-elevated",
                   actionButton:
                     "!bg-transparent !text-primary !shadow-none !border-0 !p-0 !h-auto underline underline-offset-2 hover:opacity-80",
                 },
