@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Container, CtaLink } from "@/components/marketing/primitives";
+import KineticWordmark from "@/components/marketing/KineticWordmark";
+import Em from "@/components/brand/Em";
 
 const columns = [
   {
@@ -35,7 +37,7 @@ export default function MarketingFooter() {
         <div className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="max-w-[16ch] text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1] tracking-[-0.045em]">
-              Get an ID that tells no one anything.
+              Get an ID that tells <Em className="text-primary">no one</Em> anything.
             </p>
             <CtaLink href="/register" className="mt-8">
               Get your AID
@@ -72,13 +74,8 @@ export default function MarketingFooter() {
         </div>
       </Container>
 
-      {/* Oversized wordmark sitting on the page's bottom edge: the baseline touches it, nothing is cut. */}
-      <p
-        aria-hidden="true"
-        className="select-none overflow-hidden px-3 text-center text-[23vw] font-semibold leading-[0.74] tracking-[-0.07em] text-foreground"
-      >
-        anonimi
-      </p>
+      {/* Oversized wordmark on the page's bottom edge; letters react to the cursor. */}
+      <KineticWordmark />
     </footer>
   );
 }

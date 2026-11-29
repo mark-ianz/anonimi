@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/marketing/ContactForm";
 import { Container } from "@/components/marketing/primitives";
+import Em from "@/components/brand/Em";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -19,11 +20,11 @@ const details = [
 export default function ContactPage() {
   return (
     <div className="pb-24 pt-32 sm:pb-32 sm:pt-40">
-      <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+      <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8 [&>*]:min-w-0">
         <div className="lg:col-span-5">
           <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Contact</p>
           <h1 className="mt-8 text-[clamp(3rem,8vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.055em]">
-            Say hello.
+            Say <Em>hello.</Em>
           </h1>
           <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
             Questions, bugs, press or partnerships. If it&apos;s about your account, include your AID, and never your
@@ -32,9 +33,9 @@ export default function ContactPage() {
 
           <dl className="mt-12 border-t border-border">
             {details.map((d) => (
-              <div key={d.label} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-border py-4">
+              <div key={d.label} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 border-b border-border py-4 sm:grid-cols-[6rem_minmax(0,1fr)]">
                 <dt className="font-mono text-xs uppercase leading-6 tracking-[0.08em] text-muted-foreground">{d.label}</dt>
-                <dd>
+                <dd className="min-w-0 break-words">
                   {d.href ? (
                     <a href={d.href} className="underline underline-offset-4 transition-colors hover:text-primary">
                       {d.value}
