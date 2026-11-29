@@ -5,6 +5,7 @@ import { motion, useMotionValue, useScroll, useTransform, type MotionValue } fro
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Container, SectionLabel } from "@/components/marketing/primitives";
 import { cn } from "@/lib/utils";
+import Em from "@/components/brand/Em";
 
 interface Field {
   label: string;
@@ -72,7 +73,7 @@ export default function RedactionStory() {
             <h2 id="redaction-heading" className="mt-6 text-[clamp(2.25rem,5vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
               <span className="block">Other apps start with who you are.</span>
               <motion.span style={{ opacity: answerOpacity }} className="mt-2 block text-muted-foreground">
-                We start with nothing.
+                We start with <Em className="text-foreground">nothing.</Em>
               </motion.span>
             </h2>
           </div>

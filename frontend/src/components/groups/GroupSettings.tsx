@@ -599,7 +599,7 @@ export default function GroupSettings({ group }: GroupSettingsProps) {
             {joinRequests.map((req) => (
               <div key={req.requestId} className="p-3 rounded-xl bg-muted/40 border border-border/30">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-linear-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-sm font-medium">
+                  <div className="w-10 h-10 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center text-white text-sm font-medium">
                     {req.user.username[0].toUpperCase()}
                   </div>
                   <div className="flex-1">

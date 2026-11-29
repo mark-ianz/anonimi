@@ -4,27 +4,33 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MotionConfig, motion, useInView, type Variants } from "framer-motion";
 import {
   Archive,
-  ArrowLeft,
-  Bell,
   Check,
   Copy,
   HelpCircle,
-  Lock,
   MessageCircle,
-  MoreVertical,
-  Phone,
-  Search,
-  SendHorizontal,
   Settings,
-  Timer,
   UserCircle2,
   Users,
-  Video,
 } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
+import UserAvatar from "@/components/shared/UserAvatar";
+import {
+  MockChatHeader,
+  MockComposer,
+  MockConversationRow,
+  MockListHeader,
+  MockMessage,
+  MockReadReceipt,
+  MockRequestsBanner,
+  TypingIndicator,
+  durationToMs,
+  formatStealthRemaining,
+  type BubblePosition,
+  type ConversationTab,
+  type StealthDuration,
+} from "@/components/marketing/demo/RealUI";
 import { cn } from "@/lib/utils";
 import {
-  STEALTH_SECONDS,
   contacts,
   initialConversations,
   nextId,
@@ -59,9 +65,6 @@ const fadeV: Variants = {
   show: { opacity: 1, transition: { duration: 0.4, ease: EASE, delay: 0.3 } },
 };
 
-type Tab = "All" | "Unread" | "Private" | "Groups";
-const TABS: Tab[] = ["All", "Unread", "Private", "Groups"];
-
 const STATUS: Record<Status, { label: string; dot: string }> = {
   online: { label: "Online", dot: "bg-green-500" },
   away: { label: "Away", dot: "bg-yellow-500" },
@@ -77,31 +80,23 @@ const NAV: { id: NavView; label: string; icon: typeof MessageCircle }[] = [
   { id: "settings", label: "Settings", icon: Settings },
 ];
 
+/** Real UserAvatar (no photo → the app's default silhouette), plus the presence dot the app overlays. */
 function Avatar({ initials, className, online }: { initials: string; className?: string; online?: boolean }) {
   return (
     <span aria-hidden="true" className="relative shrink-0">
-      <span
-        className={cn(
-          "grid place-items-center rounded-full bg-secondary font-mono text-[0.6rem] font-medium text-secondary-foreground",
-          className,
-        )}
-      >
-        {initials}
-      </span>
+      <UserAvatar name={initials} alt="" className={className} />
       {online && <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-background bg-green-500" />}
     </span>
   );
 }
 
-function isExpired(m: DemoMessage, now: number) {
-  return m.expired || (m.expiresAt !== undefined && m.expiresAt <= now);
-}
-
 function preview(c: DemoConversation, now: number) {
   const last = c.messages[c.messages.length - 1];
   if (!last) return "Say hello";
-  if (isExpired(last, now)) return "Message expired";
   const who = last.from === "me" ? "You: " : c.kind === "group" ? `${last.from}: ` : "";
+  // ConversationItem: a stealth message's preview is always "[Stealth Message]", live or expired.
+  if (last.expired || last.expiresAt !== undefined) return `${who}[Stealth Message]`;
+  void now;
   return who + last.text;
 }
 
@@ -113,10 +108,11 @@ export default function AppPreview({ className }: { className?: string }) {
   const [conversations, setConversations] = useState<DemoConversation[]>(initialConversations);
   const [activeId, setActiveId] = useState("design-crit");
   const [mobilePane, setMobilePane] = useState<"list" | "thread">("list");
-  const [tab, setTab] = useState<Tab>("All");
+  const [tab, setTab] = useState<ConversationTab>("all");
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState("");
   const [stealth, setStealth] = useState(false);
+  const [stealthDuration, setStealthDuration] = useState<StealthDuration>("1m");
   const [typingIn, setTypingIn] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("online");
   const [copied, setCopied] = useState(false);
@@ -151,7 +147,7 @@ export default function AppPreview({ className }: { className?: string }) {
     const q = query.trim().toLowerCase();
     return conversations
       .filter((c) => !c.archived)
-      .filter((c) => (tab === "Unread" ? c.unread > 0 : tab === "Private" ? c.kind === "dm" : tab === "Groups" ? c.kind === "group" : true))
+      .filter((c) => (tab === "unread" ? c.unread > 0 : tab === "private" ? c.kind === "dm" : tab === "groups" ? c.kind === "group" : true))
       .filter((c) => !q || c.name.toLowerCase().includes(q))
       .sort((a, b) => b.activity - a.activity);
   }, [conversations, tab, query]);
@@ -186,12 +182,11 @@ export default function AppPreview({ className }: { className?: string }) {
     open(fresh.id);
   };
 
-  const send = (e: React.FormEvent) => {
-    e.preventDefault();
+  const send = () => {
     const text = draft.trim();
     if (!text) return;
     const convId = active.id;
-    const mine: DemoMessage = { id: nextId(), from: "me", text, expiresAt: stealth ? Date.now() + STEALTH_SECONDS * 1000 : undefined };
+    const mine: DemoMessage = { id: nextId(), from: "me", text, expiresAt: stealth ? Date.now() + durationToMs(stealthDuration) : undefined };
     setConversations((cs) =>
       cs.map((c) => (c.id === convId ? { ...c, messages: [...c.messages, mine], activity: Date.now(), lastTime: "now" } : c)),
     );
@@ -238,228 +233,108 @@ export default function AppPreview({ className }: { className?: string }) {
   const conversationList = (
     <section
       aria-label="Conversations"
-      className={cn("flex min-h-0 w-full flex-col border-border md:w-72 md:shrink-0 md:border-r", mobilePane === "thread" && "hidden md:flex")}
+      className={cn("flex min-h-0 w-full flex-col border-border md:w-80 md:shrink-0 md:border-r", mobilePane === "thread" && "hidden md:flex")}
     >
-      <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4">
-        <span className="text-base font-semibold tracking-tight">Messages</span>
-        <Bell className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-      </div>
-      <div className="space-y-3 p-3">
-        <label className="flex h-9 items-center gap-2 rounded-lg border border-border bg-muted px-3 text-sm text-muted-foreground focus-within:border-foreground/40">
-          <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="sr-only">Search conversations</span>
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search conversations"
-            className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground"
-          />
-        </label>
-        <div role="tablist" aria-label="Filter" className="flex gap-1 text-xs font-medium">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              role="tab"
-              aria-selected={tab === t}
-              onClick={() => setTab(t)}
-              className={cn(
-                "rounded-md px-2.5 py-1 transition-colors duration-150",
-                tab === t ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </div>
-      <motion.ul variants={listV} className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 pb-2">
-        {visible.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted-foreground">No conversations here</li>}
+      <MockListHeader query={query} onQuery={setQuery} tab={tab} onTab={setTab} />
+      {prefs.requests && tab !== "groups" && <MockRequestsBanner count={2} onClick={() => go("contacts")} />}
+      <motion.ul variants={listV} className="min-h-0 flex-1 overflow-y-auto">
+        {visible.length === 0 && <li className="px-4 py-8 text-center text-sm text-muted-foreground">No conversations here</li>}
         {visible.map((c) => (
           <motion.li key={c.id} variants={itemV}>
-            <button
-              type="button"
+            <MockConversationRow
+              name={c.name}
+              preview={preview(c, now)}
+              time={c.lastTime}
+              unread={c.unread}
+              active={c.id === activeId}
+              presence={c.kind === "dm" ? (c.online ? "online" : "offline") : undefined}
+              group={c.kind === "group"}
               onClick={() => open(c.id)}
-              aria-current={c.id === activeId ? "true" : undefined}
-              className={cn(
-                "flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-150",
-                c.id === activeId ? "bg-muted" : "hover:bg-muted/60",
-              )}
-            >
-              <Avatar initials={c.initials} online={c.online} className="h-10 w-10" />
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="truncate text-sm font-medium">{c.name}</span>
-                  <span className={cn("shrink-0 text-[0.68rem]", c.unread ? "font-medium text-primary" : "text-muted-foreground")}>
-                    {c.lastTime}
-                  </span>
-                </span>
-                <span className="mt-0.5 flex items-center justify-between gap-2">
-                  <span className={cn("truncate text-xs", c.unread ? "font-medium text-foreground" : "text-muted-foreground")}>
-                    {preview(c, now)}
-                  </span>
-                  {c.unread > 0 && (
-                    <span className="flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
-                      {c.unread}
-                    </span>
-                  )}
-                </span>
-              </span>
-            </button>
+            />
           </motion.li>
         ))}
       </motion.ul>
     </section>
   );
 
+  /** Bubble corner shape by position in a run of messages from the same sender (MessageBubble). */
+  const positionOf = (i: number): BubblePosition => {
+    const from = active.messages[i].from;
+    const prevSame = active.messages[i - 1]?.from === from;
+    const nextSame = active.messages[i + 1]?.from === from;
+    return prevSame && nextSame ? "middle" : nextSame ? "first" : prevSame ? "last" : "single";
+  };
+  const lastMine = active.messages.map((m) => m.from).lastIndexOf("me");
+
   const thread = (
     <section
       aria-label={`Chat with ${active.name}`}
-      className={cn("flex min-h-0 min-w-0 flex-1 flex-col", mobilePane === "list" && "hidden md:flex")}
+      className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", mobilePane === "list" && "hidden md:flex")}
     >
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-border px-3 sm:px-4">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setMobilePane("list")}
-            aria-label="Back to conversations"
-            className="-ml-1 grid h-8 w-8 place-items-center rounded-lg text-primary md:hidden"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <Avatar initials={active.initials} className="h-8 w-8" />
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">{active.name}</p>
-            <p className="truncate text-[0.7rem] leading-tight text-muted-foreground">
-              {typingIn === active.id
-                ? "typing…"
-                : active.kind === "group"
-                  ? `${(active.members?.length ?? 0) + 1} members`
-                  : active.aid}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center text-muted-foreground" aria-hidden="true">
-          <Phone className="m-1.5 h-4 w-4" />
-          <Video className="m-1.5 hidden h-4 w-4 sm:block" />
-          <MoreVertical className="m-1.5 h-4 w-4" />
-        </div>
-      </header>
+      <div className="relative">
+        <MockChatHeader
+          name={active.name}
+          group={active.kind === "group"}
+          presence={active.online ? "online" : "offline"}
+          status={active.online ? "Online" : "Last seen recently"}
+        />
+        <button
+          type="button"
+          onClick={() => setMobilePane("list")}
+          aria-label="Back to conversations"
+          className="absolute left-2 top-1/2 h-8 w-8 -translate-y-1/2 rounded-lg md:hidden"
+        />
+      </div>
 
-      <motion.div
-        ref={threadRef}
-        variants={threadV}
-        aria-live="polite"
-        className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-4 sm:px-6"
-      >
-        <motion.div variants={itemV} className="mb-auto flex justify-center pb-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-[0.7rem] text-muted-foreground">
-            <Lock className="h-3 w-3" aria-hidden="true" />
-            Messages are end-to-end encrypted
-          </span>
-        </motion.div>
+      <motion.div ref={threadRef} variants={threadV} aria-live="polite" className="flex min-h-0 flex-1 flex-col overflow-y-auto py-4">
+        <div className="mt-auto" />
         {active.messages.length === 0 && (
-          <motion.p variants={itemV} className="pb-6 text-center text-sm text-muted-foreground">
-            New conversation with <span className="font-mono">{active.aid}</span>. Say hello.
+          <motion.p variants={itemV} className="px-4 pb-6 text-center text-sm text-muted-foreground">
+            No messages yet. Say hello to <span className="font-mono">{active.aid}</span>.
           </motion.p>
         )}
         {active.messages.map((m, i) => {
-          const prev = active.messages[i - 1];
           const mine = m.from === "me";
-          const first = !prev || prev.from !== m.from;
-          const expired = isExpired(m, now);
-          const remaining = m.expiresAt ? Math.max(0, m.expiresAt - now) : 0;
+          const pos = positionOf(i);
           const group = active.kind === "group";
+          const stealthState = m.expired || (m.expiresAt !== undefined && m.expiresAt <= now)
+            ? ("expired" as const)
+            : m.expiresAt !== undefined
+              ? { remaining: formatStealthRemaining(m.expiresAt - now) }
+              : undefined;
           return (
-            <motion.div
-              key={m.id}
-              variants={itemV}
-              className={cn("flex items-end gap-2", mine ? "justify-end" : "justify-start", first && i > 0 && "mt-2")}
-            >
-              {!mine && group && (
-                <span className="w-7 shrink-0">{first && <Avatar initials={m.from.slice(0, 2).toUpperCase()} className="h-7 w-7" />}</span>
-              )}
-              <div className={cn("flex max-w-[78%] flex-col", mine && "items-end")}>
-                {first && !mine && group && <span className="mb-1 ml-1 text-[0.7rem] font-medium text-muted-foreground">{m.from}</span>}
-                <div
-                  className={cn(
-                    "rounded-2xl px-3.5 py-2 text-sm leading-snug",
-                    expired
-                      ? "border border-dashed border-border italic text-muted-foreground"
-                      : mine
-                        ? "rounded-br-md bg-primary text-primary-foreground"
-                        : "rounded-bl-md border border-border bg-card",
-                  )}
-                >
-                  {expired ? "Message expired" : m.text}
-                  {!expired && m.expiresAt && (
-                    <span className="mt-1.5 flex items-center gap-2 font-mono text-[0.65rem] opacity-80">
-                      <Timer className="h-3 w-3" aria-hidden="true" />
-                      Stealth · {Math.ceil(remaining / 1000)}s
-                    </span>
-                  )}
-                </div>
-                {mine && i === active.messages.length - 1 && !expired && prefs.readReceipts && (
-                  <span className="mt-1 flex items-center gap-0.5 text-[0.65rem] text-muted-foreground">
-                    <Check className="h-3 w-3" aria-hidden="true" />
-                    Delivered
-                  </span>
-                )}
-              </div>
+            <motion.div key={m.id} variants={itemV}>
+              <MockMessage
+                mine={mine}
+                position={pos}
+                senderName={group && !mine && (pos === "single" || pos === "first") ? m.from : undefined}
+                showAvatar={!mine && (pos === "single" || pos === "last")}
+                stealth={stealthState}
+                footer={mine && i === lastMine && prefs.readReceipts && active.kind === "dm" ? <MockReadReceipt at={i === active.messages.length - 1 ? undefined : "just now"} /> : undefined}
+              >
+                {m.text}
+              </MockMessage>
             </motion.div>
           );
         })}
-        {typingIn === active.id && (
-          <div
-            className="flex w-fit gap-1 rounded-full border border-border bg-card px-3 py-2.5 animate-message-appear"
-            aria-label={`${active.name} is typing`}
-          >
-            {[0, 1, 2].map((d) => (
-              <span
-                key={d}
-                className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted-foreground"
-                style={{ animationDelay: `${d * 150}ms` }}
-              />
-            ))}
-          </div>
+        {typingIn === active.id && prefs.typing && (
+          <TypingIndicator users={[{ userId: active.id, username: active.kind === "group" ? (active.members?.[0] ?? active.name) : active.name }]} />
         )}
       </motion.div>
 
-      <motion.form variants={fadeV} onSubmit={send} className="flex shrink-0 items-center gap-2 border-t border-border p-3">
-        <button
-          type="button"
-          onClick={() => setStealth((s) => !s)}
-          aria-pressed={stealth}
-          aria-label={stealth ? `Stealth on: next message deletes after ${STEALTH_SECONDS} seconds` : "Stealth off"}
-          className={cn(
-            "pressable inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium",
-            stealth ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <Timer className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">{stealth ? `${STEALTH_SECONDS}s` : "Stealth"}</span>
-        </button>
-        <label htmlFor="demo-composer" className="sr-only">
-          Message {active.name}
-        </label>
-        <input
-          id="demo-composer"
+      <motion.div variants={fadeV}>
+        <MockComposer
+          inputId="demo-composer"
+          label={`Message ${active.name}`}
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          placeholder="Message…"
-          maxLength={120}
-          autoComplete="off"
-          className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3.5 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/40"
+          onChange={setDraft}
+          onSend={send}
+          stealth={stealth}
+          onToggleStealth={() => setStealth((v) => !v)}
+          duration={stealthDuration}
+          onDuration={setStealthDuration}
         />
-        <button
-          type="submit"
-          aria-label="Send"
-          disabled={!draft.trim()}
-          className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40 disabled:hover:bg-primary"
-        >
-          <SendHorizontal className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </motion.form>
+      </motion.div>
     </section>
   );
 
@@ -622,7 +497,7 @@ export default function AppPreview({ className }: { className?: string }) {
                 <Avatar initials="AR" className="h-9 w-9" />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">alexrivera</p>
-                  <p className="truncate font-mono text-[0.68rem] text-muted-foreground">aid_a8F3kP29</p>
+                  <p className="mt-1 truncate text-xs text-muted-foreground">@aid_a8F3kP29</p>
                 </div>
               </div>
               <button

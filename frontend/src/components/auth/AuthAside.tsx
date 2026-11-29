@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Mail, Phone } from "lucide-react";
 import Redacted from "@/components/marketing/Redacted";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import Em from "@/components/brand/Em";
 
 const DAY = 24 * 3600;
 
@@ -70,7 +71,7 @@ function Tagline() {
     <h2 className="text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
       Say anything.
       <br />
-      <span className="text-primary">Reveal nothing.</span>
+      <Em className="text-primary">Reveal nothing.</Em>
     </h2>
   );
 }

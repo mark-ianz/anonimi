@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { Container, CtaLink, SectionLabel } from "@/components/marketing/primitives";
 import Redacted from "@/components/marketing/Redacted";
 import { toCiphertext } from "@/lib/marketing/cipher";
+import Em from "@/components/brand/Em";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -45,7 +46,7 @@ export default function AboutPage() {
             <h1 className="mt-8 text-[clamp(3.25rem,9vw,9rem)] font-semibold leading-[0.86] tracking-[-0.06em]">
               We know
               <br />
-              <span className="text-primary">nothing.</span>
+              <Em className="text-primary">nothing.</Em>
             </h1>
           </div>
 
@@ -56,9 +57,9 @@ export default function AboutPage() {
             </p>
             <dl className="mt-5">
               {known.map((k) => (
-                <div key={k.field} className="grid grid-cols-[6rem_1fr] items-center gap-4 border-t border-border py-3.5">
+                <div key={k.field} className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-3 border-t border-border py-3.5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4">
                   <dt className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">{k.field}</dt>
-                  <dd className="min-w-0 text-lg">{k.value}</dd>
+                  <dd className="min-w-0 overflow-hidden text-base sm:text-lg">{k.value}</dd>
                 </div>
               ))}
             </dl>
@@ -87,7 +88,7 @@ export default function AboutPage() {
         <section aria-labelledby="avoid-heading" className="mb-24 rounded-[2rem] bg-primary p-8 text-primary-foreground sm:mb-32 sm:p-14">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
             <h2 id="avoid-heading" className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.05em] lg:col-span-5">
-              Things we&apos;ll never build.
+              Things we&apos;ll <Em>never</Em> build.
             </h2>
             <ul className="lg:col-span-6 lg:col-start-7">
               {avoid.map((a) => (

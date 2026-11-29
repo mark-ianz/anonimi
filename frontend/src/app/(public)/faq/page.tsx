@@ -4,6 +4,7 @@ import FaqList from "@/components/marketing/FaqList";
 import { Container, CtaLink } from "@/components/marketing/primitives";
 import { faqCategories } from "@/lib/marketing/faq";
 import { JsonLd, breadcrumbLd, faqLd } from "@/components/seo/JsonLd";
+import Em from "@/components/brand/Em";
 
 export const metadata: Metadata = pageMetadata({
   title: "FAQ",
@@ -20,7 +21,7 @@ export default function FAQPage() {
         <header className="border-b border-border pb-12 sm:pb-16">
           <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Help</p>
           <h1 className="mt-8 text-[clamp(3rem,10vw,9.5rem)] font-semibold leading-[0.88] tracking-[-0.055em]">
-            Questions<span className="text-muted-foreground">, answered.</span>
+            Questions, <Em className="text-muted-foreground">answered.</Em>
           </h1>
         </header>
 

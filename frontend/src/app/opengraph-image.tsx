@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 const INK = "#101214";
 const PAPER = "#fafafb";
-const ACCENT = "#4777f0";
+const ACCENT = "#d2fc4a";
 const MUTED = "#8a8f98";
 
 /** Load Geist from Google Fonts for just the glyphs we draw; fall back to the default font if offline. */
@@ -88,7 +88,7 @@ export default async function OpengraphImage() {
           <span>Private messenger · anonimi.cloud</span>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ width: 150, height: 30, borderRadius: 6, background: PAPER }} />
-            <div style={{ display: "flex", padding: "8px 18px", borderRadius: 999, background: ACCENT, color: PAPER, fontSize: 28 }}>
+            <div style={{ display: "flex", padding: "8px 18px", borderRadius: 999, background: ACCENT, color: INK, fontSize: 28 }}>
               aid_a8F3kP29
             </div>
           </div>
