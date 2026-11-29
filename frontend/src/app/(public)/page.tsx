@@ -4,7 +4,7 @@ import { JsonLd, appLd, organizationLd, websiteLd } from "@/components/seo/JsonL
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/metadata";
 import DesktopShowcase from "@/components/marketing/landing/DesktopShowcase";
 import RedactionStory from "@/components/marketing/landing/RedactionStory";
-import Bento from "@/components/marketing/landing/Bento";
+import FeatureScroller from "@/components/marketing/landing/FeatureScroller";
 import Playground from "@/components/marketing/landing/Playground";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function LandingPage() {
       <Hero />
       <DesktopShowcase />
       <RedactionStory />
-      <Bento />
+      <FeatureScroller />
       <Playground />
     </>
   );
