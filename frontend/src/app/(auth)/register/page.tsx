@@ -143,9 +143,6 @@ export default function RegisterPage() {
   return (
     <div className="rounded-3xl border border-border/70 bg-card/80 p-7 shadow-soft sm:p-8">
       <div className="mb-8">
-        <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-          Create Account
-        </p>
         <div className="mt-4 flex items-center gap-3">
           <div>
             <h1 className="text-3xl leading-[0.98] font-semibold">Create account</h1>
@@ -156,7 +153,7 @@ export default function RegisterPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="mb-1.5 block font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Username</label>
+          <label className="mb-1.5 block text-sm font-semibold">Username</label>
           <input
             {...register("username")}
             type="text"
@@ -173,7 +170,7 @@ export default function RegisterPage() {
         </div>
 
         <div>
-          <label className="mb-1.5 block font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Email</label>
+          <label className="mb-1.5 block text-sm font-semibold">Email</label>
           <input
             {...register("email")}
             type="email"
@@ -187,7 +184,7 @@ export default function RegisterPage() {
         </div>
 
         <div>
-          <label className="mb-1.5 block font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Password</label>
+          <label className="mb-1.5 block text-sm font-semibold">Password</label>
           <div className="relative">
             <input
               {...register("password")}
@@ -210,7 +207,7 @@ export default function RegisterPage() {
         </div>
 
         <div>
-          <label className="mb-1.5 block font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Confirm password</label>
+          <label className="mb-1.5 block text-sm font-semibold">Confirm password</label>
           <input
             {...register("confirmPassword")}
             type={showPassword ? "text" : "password"}

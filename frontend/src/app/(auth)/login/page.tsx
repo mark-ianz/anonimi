@@ -83,9 +83,6 @@ export default function LoginPage() {
   return (
     <div className="rounded-3xl border border-border/70 bg-card/80 p-7 shadow-soft sm:p-8">
       <div className="mb-8">
-        <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-          Sign In
-        </p>
         <div className="mt-4 flex items-center gap-3">
           <div>
             <h1 className="text-3xl leading-[0.98] font-semibold">Welcome back</h1>
@@ -96,7 +93,7 @@ export default function LoginPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="mb-1.5 block font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+          <label className="mb-1.5 block text-sm font-semibold">
             Email or phone
           </label>
           <input
@@ -115,10 +112,10 @@ export default function LoginPage() {
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="block font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Password</label>
+            <label className="block text-sm font-semibold">Password</label>
             <Link
               href="/forgot-password"
-              className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-primary hover:underline"
+              className="text-sm font-medium text-primary hover:underline"
             >
               Forgot password?
             </Link>

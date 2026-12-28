@@ -9,7 +9,6 @@ import api from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import type { AuthUser } from "@/types/user";
 import { sanitizeAuthRedirect } from "@/lib/authRedirect";
-import Em from "@/components/brand/Em";
 
 const FACTS = [
   { icon: Timer, text: "Lasts 24 hours" },
@@ -52,8 +51,8 @@ export default function TemporaryAccountPage() {
 
   return (
     <div className="rounded-3xl border border-border bg-card p-7 sm:p-9">
-      <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Temporary session</p>
-      <h1 className="mt-5 text-4xl font-semibold leading-[0.95] tracking-[-0.045em]">Try anonimi for <Em className="whitespace-nowrap">24 hours.</Em></h1>
+      <p className="text-sm font-semibold">Temporary session</p>
+      <h1 className="mt-5 text-4xl font-semibold leading-[0.95] tracking-[-0.045em]">Try anonimi for <span className="whitespace-nowrap">24 hours.</span></h1>
       <p className="mt-4 text-muted-foreground">
         No email, no password. Claim the account before time runs out to keep your chats.
       </p>
