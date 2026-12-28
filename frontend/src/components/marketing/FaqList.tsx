@@ -15,30 +15,31 @@ function FaqRow({ item, open, onToggle }: { item: FaqItem; open: boolean; onTogg
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="group flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium tracking-[-0.01em] outline-none focus-visible:text-primary sm:text-xl"
+          className="group flex w-full items-center justify-between gap-6 py-6 text-left text-xl font-medium tracking-[-0.015em] outline-none focus-visible:text-primary"
         >
           {item.question}
           <span
             aria-hidden="true"
             className={cn(
-              "grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border transition-[rotate,background-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-              open ? "rotate-45 bg-foreground text-background" : "group-hover:bg-muted",
+              "grid size-6 shrink-0 place-items-center transition-[rotate,color] duration-200 ease-out-strong",
+              open ? "rotate-45 text-pub-blue" : "pointer-fine:group-hover:text-pub-blue",
             )}
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="size-6" />
           </span>
         </button>
       </h3>
       <div
         id={id}
         role="region"
+        inert={!open}
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
+          "grid transition-[grid-template-rows,opacity] duration-250 ease-out-strong",
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
         <div className="overflow-hidden">
-          <p className="max-w-2xl pb-6 text-pretty leading-relaxed text-muted-foreground">{item.answer}</p>
+          <p className="max-w-2xl pb-6 text-pretty text-lg leading-relaxed text-muted-foreground">{item.answer}</p>
         </div>
       </div>
     </div>

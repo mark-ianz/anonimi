@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { isAxiosError } from "axios";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import api from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "block w-full border-0 border-b border-input bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground";
+  "mt-2 block w-full rounded-xl border border-input bg-white px-4 py-3.5 text-lg outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/80 focus:border-pub-blue focus:ring-3 focus:ring-pub-blue/20";
 
 function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
+      <label htmlFor={id} className="font-semibold">
         {label}
       </label>
       {children}
@@ -57,7 +57,7 @@ export default function ContactForm() {
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-foreground text-background">
           <Check className="h-6 w-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">Message sent.</h2>
+        <h2 className="mt-6 font-pub text-3xl font-semibold tracking-[-0.035em]">Message sent.</h2>
         <p className="mt-2 text-muted-foreground">Thanks for writing. We usually reply within two working days.</p>
         <button
           type="button"
@@ -71,7 +71,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-8">
+    <form onSubmit={onSubmit} className="space-y-6">
       <input
         type="text"
         name="phone_number"
@@ -81,7 +81,7 @@ export default function ContactForm() {
         aria-hidden="true"
       />
 
-      <div className="grid gap-8 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Name">
           <input id="name" name="name" autoComplete="name" className={fieldClass} placeholder="Your name" required />
         </Field>
@@ -114,7 +114,7 @@ export default function ContactForm() {
       </Field>
 
       {error && (
-        <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <p role="alert" className="animate-nudge rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
           {error}
         </p>
       )}
@@ -122,10 +122,9 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className="pressable group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 sm:w-auto"
+        className="pressable group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-pub-ink px-7 text-lg font-semibold text-white pointer-fine:hover:bg-pub-blue disabled:opacity-60 sm:w-auto"
       >
         {isLoading ? "Sending…" : "Send message"}
-        <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </button>
     </form>
   );

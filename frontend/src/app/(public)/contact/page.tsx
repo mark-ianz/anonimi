@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "@/components/marketing/ContactForm";
-import { Container } from "@/components/marketing/primitives";
-import Em from "@/components/brand/Em";
+import Glass from "@/components/marketing/Glass";
+import { Container, lead, titleXl } from "@/components/marketing/primitives";
+import { passerby } from "@/lib/marketing/people";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -19,42 +21,34 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <div className="pb-24 pt-32 sm:pb-32 sm:pt-40">
-      <Container className="grid gap-16 lg:grid-cols-12 lg:gap-8 [&>*]:min-w-0">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Contact</p>
-          <h1 className="mt-8 text-[clamp(3rem,8vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.055em]">
-            Say <Em>hello.</Em>
-          </h1>
-          <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-            Questions, bugs, press or partnerships. If it&apos;s about your account, include your AID, and never your
-            password.
-          </p>
+    <Container className="grid gap-12 pt-32 sm:pt-44 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+      <div className="flex flex-col">
+        <h1 className={cn(titleXl, "animate-appear")}>Say hello.</h1>
+        <p className={cn(lead, "mt-5 max-w-[38ch] animate-appear [animation-delay:70ms]")}>
+          Questions, bugs, press or partnerships. If it’s about your account, include your AID, and never your password.
+        </p>
+        <dl className="mt-9 space-y-4">
+          {details.map((d) => (
+            <div key={d.label} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4">
+              <dt className="text-muted-foreground">{d.label}</dt>
+              <dd className="min-w-0 break-words font-medium">
+                {d.href ? (
+                  <a href={d.href} className="underline underline-offset-4 outline-none transition-colors duration-150 focus-visible:text-pub-blue pointer-fine:hover:text-pub-blue">
+                    {d.value}
+                  </a>
+                ) : (
+                  d.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <Glass people={passerby} follow className="mt-12 hidden min-h-72 flex-1 rounded-3xl lg:block" />
+      </div>
 
-          <dl className="mt-12 border-t border-border">
-            {details.map((d) => (
-              <div key={d.label} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 border-b border-border py-4 sm:grid-cols-[6rem_minmax(0,1fr)]">
-                <dt className="font-mono text-xs uppercase leading-6 tracking-[0.08em] text-muted-foreground">{d.label}</dt>
-                <dd className="min-w-0 break-words">
-                  {d.href ? (
-                    <a href={d.href} className="underline underline-offset-4 transition-colors hover:text-primary">
-                      {d.value}
-                    </a>
-                  ) : (
-                    d.value
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="lg:col-span-6 lg:col-start-7">
-          <div className="rounded-3xl border border-border bg-card p-6 sm:p-10">
-            <ContactForm />
-          </div>
-        </div>
-      </Container>
-    </div>
+      <div className="rounded-3xl bg-pub-mist p-6 sm:p-10">
+        <ContactForm />
+      </div>
+    </Container>
   );
 }

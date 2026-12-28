@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
-import { Container, CtaLink, SectionLabel } from "@/components/marketing/primitives";
-import Redacted from "@/components/marketing/Redacted";
-import { toCiphertext } from "@/lib/marketing/cipher";
-import Em from "@/components/brand/Em";
+import GlassFile from "@/components/marketing/GlassFile";
+import StruckList from "@/components/marketing/StruckList";
+import { Container, lead, titleLg, titleXl } from "@/components/marketing/primitives";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -12,24 +12,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-type Known = { field: string; value: React.ReactNode };
-
-/** The honest answer to "what do you know about me?", shown rather than told. */
-const known: Known[] = [
-  { field: "Name", value: <span className="text-muted-foreground">Never required</span> },
-  { field: "Phone", value: <span className="text-muted-foreground">Never required</span> },
-  { field: "Email", value: <Redacted label="private, never shown to anyone">alex.rivera@gmail.com</Redacted> },
-  { field: "Contacts", value: <span className="text-muted-foreground">Never uploaded</span> },
-  {
-    field: "Messages",
-    value: <span className="break-all font-mono text-sm text-muted-foreground">{toCiphertext("see you at the north entrance")}</span>,
-  },
-  { field: "You", value: <span className="font-mono text-primary">aid_a8F3kP29</span> },
-];
-
-const principles = [
+const principles: { title: string; line: string }[] = [
   { title: "Private before social", line: "An identity before a contact list." },
-  { title: "Explainable security", line: "Only the people in a chat can read it." },
+  { title: "Security you can explain", line: "Only the people in a chat can read it." },
   { title: "Forgiving by design", line: "Mistakes have a way back." },
   { title: "Moderation, not surveillance", line: "Reports are reviewed. Message text stays sealed." },
 ];
@@ -38,74 +23,37 @@ const avoid = ["Phone-number sign-up", "Footnote security", "Admin message acces
 
 export default function AboutPage() {
   return (
-    <div className="pt-32 sm:pt-40">
-      <Container>
-        <header className="grid gap-12 pb-20 sm:pb-28 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">About</p>
-            <h1 className="mt-8 text-[clamp(3.25rem,9vw,9rem)] font-semibold leading-[0.86] tracking-[-0.06em]">
-              We know
-              <br />
-              <Em className="text-primary">nothing.</Em>
-            </h1>
-          </div>
-
-          <section aria-label="What anonimi knows about you" className="light rounded-[2rem] bg-background p-6 text-foreground sm:p-8 lg:col-span-5">
-            <p className="flex justify-between font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
-              <span>Our file on you</span>
-              <span>Complete</span>
-            </p>
-            <dl className="mt-5">
-              {known.map((k) => (
-                <div key={k.field} className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-3 border-t border-border py-3.5 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4">
-                  <dt className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">{k.field}</dt>
-                  <dd className="min-w-0 overflow-hidden text-base sm:text-lg">{k.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+    <div className="pt-32 sm:pt-44">
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
+        <header>
+          <h1 className={cn(titleXl, "animate-appear")}>We’d rather not know.</h1>
+          <p className={cn(lead, "mt-5 max-w-[32ch] animate-appear [animation-delay:70ms]")}>This is our file on you. Slide the glass off.</p>
         </header>
-
-        <section aria-labelledby="principles-heading" className="pb-20 sm:pb-28">
-          <SectionLabel index="01">
-            <span id="principles-heading">Principles</span>
-          </SectionLabel>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((p, i) => (
-              <li key={p.title} className="flex min-h-72 flex-col justify-between rounded-[2rem] border border-border bg-card p-7">
-                <span className="font-mono text-[clamp(3rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.06em] text-muted-foreground/40">
-                  0{i + 1}
-                </span>
-                <div>
-                  <h3 className="text-2xl font-semibold leading-tight tracking-[-0.03em]">{p.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{p.line}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="avoid-heading" className="mb-24 rounded-[2rem] bg-primary p-8 text-primary-foreground sm:mb-32 sm:p-14">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <h2 id="avoid-heading" className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.05em] lg:col-span-5">
-              Things we&apos;ll <Em>never</Em> build.
-            </h2>
-            <ul className="lg:col-span-6 lg:col-start-7">
-              {avoid.map((a) => (
-                <li
-                  key={a}
-                  className="border-b border-primary-foreground/25 py-3 text-[clamp(1.5rem,3vw,2.5rem)] font-medium tracking-[-0.03em] line-through decoration-2"
-                >
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <CtaLink href="/register" variant="ink" className="mt-12">
-            Get your AID
-          </CtaLink>
+        <section aria-label="What anonimi knows about you">
+          <GlassFile />
         </section>
       </Container>
+
+      <Container className="grid gap-10 py-28 sm:py-44 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <h2 className={cn(titleLg, "self-start lg:sticky lg:top-28")}>What we stick to.</h2>
+        <ul className="space-y-12 sm:space-y-16">
+          {principles.map((p) => (
+            <li key={p.title}>
+              <h3 className="font-pub text-2xl font-semibold tracking-[-0.03em] sm:text-4xl">{p.title}</h3>
+              <p className={cn(lead, "mt-2")}>{p.line}</p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+
+      <section aria-labelledby="avoid-heading" className="bg-pub-mist py-24 sm:py-36">
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+          <h2 id="avoid-heading" className="max-w-[16ch] text-pretty text-2xl font-medium leading-snug tracking-[-0.02em]">
+            Things you won’t find here.
+          </h2>
+          <StruckList items={avoid} />
+        </Container>
+      </section>
     </div>
   );
 }
