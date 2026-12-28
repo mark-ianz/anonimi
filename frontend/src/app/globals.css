@@ -11,7 +11,16 @@
  * - Geist for text, Geist Mono for identifiers (AIDs, keys, timestamps).
  */
 
+@theme {
+  /* The public site: ink on white, one blue, and the pale grey of glass. */
+  --color-pub-ink: #14171a;
+  --color-pub-blue: #2446d8;
+  --color-pub-mist: #eef2f4;
+  --color-pub-lime: #d2fc4a;
+}
+
 @theme inline {
+  --font-pub: var(--font-schibsted), "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
@@ -185,6 +194,39 @@
   --shadow-soft: 0 1px 2px rgba(16, 18, 27, 0.06), 0 4px 12px -6px rgba(16, 18, 27, 0.08);
   --shadow-elevated: 0 1px 2px rgba(16, 18, 27, 0.06), 0 16px 40px -20px rgba(16, 18, 27, 0.22);
   color: var(--foreground);
+}
+
+/* Public and sign-in pages: always light, whatever theme the signed-in app uses. */
+.pub-theme {
+  --background: #ffffff;
+  --foreground: #14171a;
+  --card: #ffffff;
+  --card-foreground: #14171a;
+  --muted: #eef2f4;
+  --muted-foreground: #55616a;
+  --primary: #2446d8;
+  --primary-foreground: #ffffff;
+  --border: #d9e0e4;
+  --input: #a9b4bb;
+  --ring: #2446d8;
+  --ink: #14171a;
+  --ink-foreground: #ffffff;
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+@utility pub-headline {
+  font-family: var(--font-schibsted), "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Fluted glass without WebGL: the same ribs, over whatever lies underneath. */
+.fluted {
+  background: repeating-linear-gradient(90deg, rgb(20 32 40 / 0.16) 0 1px, rgb(255 255 255 / 0.62) 4px, rgb(255 255 255 / 0.16) 12px, rgb(20 32 40 / 0.16) 16px);
+  backdrop-filter: blur(14px) saturate(1.2);
 }
 
 html[data-font-style="modern"] {
@@ -404,4 +446,14 @@ html[data-font-style="mono"] {
   --font-body: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
   font-family: var(--font-body);
+}
+
+/* A refusal answers with a small shake. */
+@keyframes nudge {
+  from { opacity: 0; transform: translateX(-10px); }
+  45% { opacity: 1; transform: translateX(6px); }
+  to { transform: none; }
+}
+.animate-nudge {
+  animation: nudge 320ms var(--ease-out-strong) both;
 }

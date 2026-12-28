@@ -1,42 +1,26 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-/** Mono section index, e.g. "(02) Identity". The awwwards-style label that replaces pill badges. */
-export function SectionLabel({ index, children, className }: { index: string; children: React.ReactNode; className?: string }) {
-  return (
-    <p className={cn("flex items-baseline gap-3 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground", className)}>
-      <span className="text-foreground">({index})</span>
-      <span>{children}</span>
-    </p>
-  );
-}
 
 interface CtaLinkProps {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "ink" | "outline";
+  variant?: "ink" | "outline";
   className?: string;
 }
 
-/** The site's call-to-action link. Primary for the single main action, outline for the rest. */
-export function CtaLink({ href, children, variant = "primary", className }: CtaLinkProps) {
+/** The site's call-to-action link. Ink for the single main action, outline for the rest. */
+export function CtaLink({ href, children, variant = "ink", className }: CtaLinkProps) {
   return (
     <Link
       href={href}
       className={cn(
-        "pressable group inline-flex h-12 items-center gap-2 rounded-full pl-5 pr-4 text-[0.95rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        variant === "primary" && "bg-primary text-primary-foreground hover:bg-primary/90",
-        variant === "ink" && "bg-ink text-ink-foreground hover:bg-ink/90",
-        variant === "outline" && "border border-border bg-background text-foreground hover:bg-muted",
+        "pressable inline-flex h-13 items-center justify-center whitespace-nowrap rounded-full px-6 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-pub-blue focus-visible:ring-offset-3 sm:text-lg",
+        variant === "ink" && "bg-pub-ink text-white pointer-fine:hover:bg-pub-blue",
+        variant === "outline" && "border border-pub-ink/25 bg-white text-pub-ink pointer-fine:hover:border-pub-ink",
         className,
       )}
     >
       {children}
-      <ArrowUpRight
-        aria-hidden="true"
-        className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
     </Link>
   );
 }
@@ -45,3 +29,8 @@ export function CtaLink({ href, children, variant = "primary", className }: CtaL
 export function Container({ children, className }: { children: React.ReactNode; className?: string }) {
   return <div className={cn("mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12", className)}>{children}</div>;
 }
+
+/** The headline style (globals.css) and its two sizes: one title per page, and section titles. */
+export const titleXl = "pub-headline text-[clamp(2.75rem,5.6vw,5.25rem)]";
+export const titleLg = "pub-headline text-[clamp(2.125rem,3.9vw,3.75rem)]";
+export const lead = "text-pretty text-lg leading-snug text-muted-foreground sm:text-xl";
