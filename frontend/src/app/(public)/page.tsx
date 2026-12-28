@@ -3,8 +3,8 @@ import Hero from "@/components/marketing/landing/Hero";
 import { JsonLd, appLd, organizationLd, websiteLd } from "@/components/seo/JsonLd";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/metadata";
 import DesktopShowcase from "@/components/marketing/landing/DesktopShowcase";
-import RedactionStory from "@/components/marketing/landing/RedactionStory";
-import FeatureScroller from "@/components/marketing/landing/FeatureScroller";
+import GlassStory from "@/components/marketing/landing/GlassStory";
+import HardQuestions from "@/components/marketing/landing/HardQuestions";
 import Playground from "@/components/marketing/landing/Playground";
 
 export const metadata: Metadata = {
@@ -18,9 +18,9 @@ export default function LandingPage() {
     <>
       <JsonLd data={[organizationLd, websiteLd, appLd]} />
       <Hero />
+      <GlassStory />
       <DesktopShowcase />
-      <RedactionStory />
-      <FeatureScroller />
+      <HardQuestions />
       <Playground />
     </>
   );

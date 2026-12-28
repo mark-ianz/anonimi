@@ -1,25 +1,21 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import AppPreview from "@/components/marketing/AppPreview";
-import { Container, SectionLabel } from "@/components/marketing/primitives";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { Container, lead, titleLg } from "@/components/marketing/primitives";
+import { cn } from "@/lib/utils";
 
-/** The desktop app, growing to full size as it scrolls into view. */
+/** The real app UI on made-up messages, for pressing. */
 export default function DesktopShowcase() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.25"] });
-  const scale = useTransform(scrollYProgress, (v) => (reduce ? 1 : 0.86 + v * 0.14));
-
   return (
-    <section aria-label="anonimi on desktop" className="py-24 sm:py-32">
+    <section aria-labelledby="app-heading" className="py-24 sm:py-36">
       <Container>
-        <SectionLabel index="00">The app. Click around, it works.</SectionLabel>
-        <motion.div ref={ref} style={{ scale }} className="mt-10 origin-top">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 id="app-heading" className={titleLg}>
+            This is the app. Press it.
+          </h2>
+          <p className={cn(lead, "mt-4")}>Made-up friends, real screens. They write back.</p>
+        </div>
+        <div className="dark mt-10 sm:mt-14">
           <AppPreview />
-        </motion.div>
+        </div>
       </Container>
     </section>
   );
