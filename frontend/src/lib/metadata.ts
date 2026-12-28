@@ -36,7 +36,7 @@ export const baseMetadata: Metadata = {
   referrer: "strict-origin-when-cross-origin",
   formatDetection: { telephone: false, email: false, address: false },
   // Icons come from the file conventions in src/app (favicon.ico, icon.svg, apple-icon.png),
-  // and the share image from src/app/opengraph-image.tsx, so no paths are hard-coded here.
+  // and the share image from src/app/opengraph-image.png, so no paths are hard-coded here.
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
@@ -58,10 +58,10 @@ export const baseMetadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** The generated share card (src/app/opengraph-image.tsx). Pages that set their own openGraph replace the
+/** The share card (src/app/opengraph-image.png). Pages that set their own openGraph replace the
  *  parent's object wholesale, so the image must be attached explicitly or it disappears. */
 const SHARE_IMAGE = {
-  url: "/opengraph-image",
+  url: "/opengraph-image.png",
   width: 1200,
   height: 630,
   alt: "anonimi: Say anything. Reveal nothing.",
